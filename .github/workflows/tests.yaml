@@ -25,4 +25,4 @@ jobs:
       - name: Check Lovelace card JavaScript syntax
         run: node --check custom_components/sonos_intercom/www/sonos-intercom-card.js
       - name: Run unit tests
-        run: pytest -v
+        run: python -m pytest -v
