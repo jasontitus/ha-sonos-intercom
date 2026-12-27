@@ -1,0 +1,28 @@
+{
+  "domain": "sonos_intercom",
+  "name": "Sonos Intercom",
+  "after_dependencies": [
+    "mobile_app",
+    "sonos",
+    "tts"
+  ],
+  "categories": [
+    "security_safety.doorbells_intercoms",
+    "media_entertainment.speakers_audio"
+  ],
+  "codeowners": [
+    "@jasontitus"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/jasontitus/ha-sonos-intercom",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/jasontitus/ha-sonos-intercom/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

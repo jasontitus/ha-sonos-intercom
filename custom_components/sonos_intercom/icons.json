@@ -1,0 +1,33 @@
+{
+  "entity": {
+    "number": {
+      "default_volume": {
+        "default": "mdi:volume-high"
+      }
+    },
+    "select": {
+      "chime_style": {
+        "default": "mdi:bell-ring-outline"
+      }
+    },
+    "sensor": {
+      "last_message": {
+        "default": "mdi:bullhorn-variant-outline"
+      },
+      "last_reply": {
+        "default": "mdi:message-reply-text-outline"
+      }
+    }
+  },
+  "services": {
+    "announce": {
+      "service": "mdi:bullhorn-variant"
+    },
+    "kid_reply": {
+      "service": "mdi:message-reply-text"
+    },
+    "play_clip": {
+      "service": "mdi:microphone-message"
+    }
+  }
+}

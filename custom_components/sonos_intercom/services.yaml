@@ -1,0 +1,128 @@
+announce:
+  fields:
+    message:
+      required: true
+      example: "Dinner is ready! Wash your hands and come downstairs."
+      selector:
+        text:
+    targets:
+      required: false
+      example:
+        - media_player.emmas_room
+        - media_player.leos_room
+      selector:
+        entity:
+          domain: media_player
+          multiple: true
+    volume:
+      required: false
+      example: 40
+      selector:
+        number:
+          min: 1
+          max: 100
+          unit_of_measurement: "%"
+    chime_style:
+      required: false
+      example: "gentle"
+      selector:
+        select:
+          options:
+            - "gentle"
+            - "doorbell"
+            - "dinner_bell"
+            - "none"
+    tts_entity:
+      required: false
+      example: "tts.piper"
+      selector:
+        entity:
+          domain: tts
+    language:
+      required: false
+      example: "en"
+      selector:
+        text:
+    playback_mode:
+      required: false
+      example: "announce"
+      selector:
+        select:
+          options:
+            - "announce"
+            - "snapshot_restore"
+    sender:
+      required: false
+      example: "Kitchen Dashboard"
+      selector:
+        text:
+
+play_clip:
+  fields:
+    clip_token:
+      required: false
+      example: "xYz123TokenFromUploadEndpoint"
+      selector:
+        text:
+    media_url:
+      required: false
+      example: "media-source://media_source/local/intercom.wav"
+      selector:
+        text:
+    targets:
+      required: false
+      example:
+        - media_player.emmas_room
+      selector:
+        entity:
+          domain: media_player
+          multiple: true
+    volume:
+      required: false
+      example: 45
+      selector:
+        number:
+          min: 1
+          max: 100
+          unit_of_measurement: "%"
+    chime_style:
+      required: false
+      example: "gentle"
+      selector:
+        select:
+          options:
+            - "gentle"
+            - "doorbell"
+            - "dinner_bell"
+            - "none"
+    playback_mode:
+      required: false
+      example: "announce"
+      selector:
+        select:
+          options:
+            - "announce"
+            - "snapshot_restore"
+    sender:
+      required: false
+      example: "Mom's Phone"
+      selector:
+        text:
+
+kid_reply:
+  fields:
+    room:
+      required: true
+      example: "Emma's Room"
+      selector:
+        text:
+    message:
+      required: true
+      example: "On my way!"
+      selector:
+        text:
+    announce_on_parent_speakers:
+      required: false
+      example: true
+      selector:
+        boolean:

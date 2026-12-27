@@ -1,0 +1,174 @@
+{
+  "title": "Sonos Intercom",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Sonos Family Intercom",
+        "description": "Select your kids' room Sonos speakers, optional parent speakers, and Text-to-Speech engine. The Sonos Intercom dashboard card is registered automatically.",
+        "data": {
+          "kid_speakers": "Kids' room Sonos speakers",
+          "parent_speakers": "Parent / kitchen Sonos speakers (optional, for spoken kid replies)",
+          "tts_entity": "Text-to-Speech (TTS) engine",
+          "tts_language": "TTS language override (optional, e.g., en-US)",
+          "default_volume": "Default announcement volume",
+          "max_volume": "Maximum safety volume cap",
+          "playback_mode": "Sonos audio ducking / restore mode",
+          "chime_style": "Pre-announcement chime",
+          "notify_targets": "Parent mobile notify actions (comma-separated, e.g., notify.mobile_app_phone)",
+          "announce_replies_on_speakers": "Also speak kid quick-replies on parent Sonos speakers",
+          "presets_json": "One-tap family presets (JSON array)",
+          "kid_replies_json": "Kid quick-reply buttons (JSON array)"
+        }
+      }
+    },
+    "error": {
+      "invalid_presets_json": "Must be a valid JSON array of objects containing at least a non-empty \"message\" field."
+    },
+    "abort": {
+      "already_configured": "Sonos Intercom is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Sonos Intercom Settings",
+        "description": "Update room speakers, TTS voice engine, safety volume limits, chime style, and preset buttons.",
+        "data": {
+          "kid_speakers": "Kids' room Sonos speakers",
+          "parent_speakers": "Parent / kitchen Sonos speakers (optional)",
+          "tts_entity": "Text-to-Speech (TTS) engine",
+          "tts_language": "TTS language override (optional)",
+          "default_volume": "Default announcement volume",
+          "max_volume": "Maximum safety volume cap",
+          "playback_mode": "Sonos audio ducking / restore mode",
+          "chime_style": "Pre-announcement chime",
+          "notify_targets": "Parent mobile notify actions (comma-separated)",
+          "announce_replies_on_speakers": "Also speak kid quick-replies on parent Sonos speakers",
+          "presets_json": "One-tap family presets (JSON array)",
+          "kid_replies_json": "Kid quick-reply buttons (JSON array)"
+        }
+      }
+    },
+    "error": {
+      "invalid_presets_json": "Must be a valid JSON array of objects containing at least a non-empty \"message\" field."
+    }
+  },
+  "entity": {
+    "number": {
+      "default_volume": {
+        "name": "Announcement volume"
+      }
+    },
+    "select": {
+      "chime_style": {
+        "name": "Announcement chime",
+        "state": {
+          "gentle": "Gentle chime",
+          "doorbell": "Ding-dong",
+          "dinner_bell": "Dinner triad",
+          "none": "None"
+        }
+      }
+    },
+    "sensor": {
+      "last_message": {
+        "name": "Last announcement"
+      },
+      "last_reply": {
+        "name": "Last kid reply"
+      }
+    }
+  },
+  "services": {
+    "announce": {
+      "name": "Announce TTS message",
+      "description": "Speak a Text-to-Speech announcement over selected Sonos speakers with chime and audio ducking.",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Text message to announce in the selected rooms."
+        },
+        "targets": {
+          "name": "Target Sonos speakers",
+          "description": "Sonos media_player entities to announce on. Defaults to all configured kids' room speakers."
+        },
+        "volume": {
+          "name": "Volume",
+          "description": "Announcement volume percentage (automatically clamped to your safety max volume)."
+        },
+        "chime_style": {
+          "name": "Chime style",
+          "description": "Override the pre-announcement chime for this message."
+        },
+        "tts_entity": {
+          "name": "TTS engine",
+          "description": "Override the TTS entity (e.g., tts.piper or tts.home_assistant_cloud)."
+        },
+        "language": {
+          "name": "Language",
+          "description": "Optional TTS language code (e.g., en-US)."
+        },
+        "playback_mode": {
+          "name": "Playback mode",
+          "description": "Choose Sonos S2 overlay ducking (announce) or Sonos S1 snapshot & restore."
+        },
+        "sender": {
+          "name": "Sender label",
+          "description": "Optional sender name recorded in the announcement log."
+        }
+      }
+    },
+    "play_clip": {
+      "name": "Play Push-to-Talk voice clip",
+      "description": "Broadcast an uploaded Push-to-Talk voice clip token or local audio URL over selected Sonos speakers.",
+      "fields": {
+        "clip_token": {
+          "name": "Uploaded clip token",
+          "description": "Token returned by /api/sonos_intercom/upload_clip."
+        },
+        "media_url": {
+          "name": "Media URL",
+          "description": "Direct audio URL or media-source:// URI if not using clip_token."
+        },
+        "targets": {
+          "name": "Target Sonos speakers",
+          "description": "Sonos media_player entities to broadcast to."
+        },
+        "volume": {
+          "name": "Volume",
+          "description": "Announcement volume percentage."
+        },
+        "chime_style": {
+          "name": "Chime style",
+          "description": "Pre-announcement chime when playing a media_url."
+        },
+        "playback_mode": {
+          "name": "Playback mode",
+          "description": "Choose Sonos S2 overlay ducking (announce) or snapshot & restore."
+        },
+        "sender": {
+          "name": "Sender label",
+          "description": "Optional sender name recorded in the announcement log."
+        }
+      }
+    },
+    "kid_reply": {
+      "name": "Send kid quick-reply",
+      "description": "Send an acknowledgment from a kid's room back to parents' phones and optional parent Sonos speakers.",
+      "fields": {
+        "room": {
+          "name": "Room name",
+          "description": "Name of the kid's room sending the reply (e.g., Emma's Room)."
+        },
+        "message": {
+          "name": "Reply message",
+          "description": "Quick-reply text (e.g., On my way!)."
+        },
+        "announce_on_parent_speakers": {
+          "name": "Speak on parent speakers",
+          "description": "Also announce the reply via TTS on configured parent/kitchen Sonos speakers."
+        }
+      }
+    }
+  }
+}
